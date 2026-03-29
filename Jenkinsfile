@@ -4,7 +4,10 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/MohamedMagdy840/hello-lab.git'
+                    git branch: 'main',
+                    url: 'https://github.com/MohamedMagdy840/hello-lab.git',
+                    credentialsId: 'github-token'
+
             }
         }
         stage('Run Hello World') {

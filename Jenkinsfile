@@ -1,23 +1,18 @@
 pipeline {
     agent any
-    
-    stages {
-        stage('Checkout') {
-            steps {
-                    git branch: '${GIT_BRANCH}',
-                    url: 'https://github.com/MohamedMagdy840/hello-lab.git',
-                    credentialsId: 'github-token'
 
+    stages {
+        stage('Hello World') {
+            steps {
+                echo 'Hello World'
             }
         }
-        stage('Run Hello World') {
+        stage('run script') {
             steps {
-                script {
-                    sh'''
-                    chmod +x hello.sh
-                    ./hello.sh
-                    '''     
-                }
+                sh'''
+                chmod +x hello.sh
+                ./hello.sh
+                '''     
             }
         }
     }
